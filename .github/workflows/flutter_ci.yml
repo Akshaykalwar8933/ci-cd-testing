@@ -37,7 +37,7 @@ jobs:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
 
-      - name: Send APK via Email
+      - name: Send Build Success Email
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
@@ -45,18 +45,20 @@ jobs:
           secure: true
           username: ${{ secrets.EMAIL_USERNAME }}
           password: ${{ secrets.EMAIL_PASSWORD }}
-          subject: "Flutter APK Build Successful 🚀"
-          body: |
-            Hi,
-
-            Your Flutter APK build was successful.
-
-            Download APK from GitHub Artifacts or find it attached.
-
-            Regards,
-            GitHub Actions
+          subject: "✅ Flutter APK Build Successful"
           to: ${{ secrets.EMAIL_TO }}
           from: GitHub CI
-          attachments: |
-            build/app/outputs/flutter-apk/app-release.apk
+          body: |
+            Hi Akshay 👋
+
+            Your Flutter APK was built successfully 🚀
+
+            🔽 Download APK:
+            GitHub → Repository → Actions
+            → Latest Workflow Run → Artifacts → release-apk
+
+            (Email attachments are avoided due to size limits)
+
+            — GitHub Actions
+      
 
