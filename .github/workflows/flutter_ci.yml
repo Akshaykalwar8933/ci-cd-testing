@@ -23,6 +23,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.38.3'
+          channel: stable
 
       - name: Install dependencies
         run: flutter pub get
@@ -35,3 +36,27 @@ jobs:
         with:
           name: release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Send APK via Email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          secure: true
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: "Flutter APK Build Successful 🚀"
+          body: |
+            Hi,
+
+            Your Flutter APK build was successful.
+
+            Download APK from GitHub Artifacts or find it attached.
+
+            Regards,
+            GitHub Actions
+          to: ${{ secrets.EMAIL_TO }}
+          from: GitHub CI
+          attachments: |
+            build/app/outputs/flutter-apk/app-release.apk
+
